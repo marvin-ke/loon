@@ -2,7 +2,7 @@
 #!desc = 移除京东商城开屏广告、首页弹窗与浮层、部分推荐与个人中心/订单页推广，屏蔽 HTTPDNS 防绕过
 #!author = marvin-ke
 #!homepage = https://github.com/marvin-ke/loon
-#!icon = https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/JD.png
+#!icon = https://raw.githubusercontent.com/marvin-ke/loon/main/icons/jd.png
 #!date = 2026-12-24
 
 [Rule]
