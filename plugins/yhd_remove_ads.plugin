@@ -1,0 +1,29 @@
+#!name = 1号会员店去广告
+#!desc = 移除 1 号会员店开屏广告、首页弹窗/浮层及京东系共用推广位，屏蔽 HTTPDNS 与广告追踪域名
+#!author = marvin-ke
+#!homepage = https://github.com/marvin-ke/loon
+#!icon = https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/JD.png
+#!date = 2026-12-24
+
+[Rule]
+# 屏蔽京东系 HTTPDNS，防止绕过规则
+DOMAIN, dns.jd.com, REJECT
+# 京东系及 1 号会员店广告/埋点追踪域名
+DOMAIN-SUFFIX, jzt.jd.com, REJECT
+DOMAIN, bdsp.x.jd.com, REJECT
+DOMAIN, dsp-x.jd.com, REJECT
+DOMAIN, im-x.jd.com, REJECT
+DOMAIN, xlog.jd.com, REJECT
+DOMAIN, app-ad.yihaodian.com, REJECT
+DOMAIN, tracker.yhd.com, REJECT
+
+[Rewrite]
+# HTTPDNS 接口直接返回空 JSON
+^https?:\/\/dns\.jd\.com\/v\d+\/b - reject-dict
+
+[Script]
+# 清洗 1 号会员店 / 京东共用接口返回的开屏、弹窗、浮层与广告字段
+http-response ^https?:\/\/api\.m\.jd\.com\/(client\.action\?)?(functionId=)?(start|welcomeHome|getTabHomeInfo|personinfoBusiness|myOrderInfo|deliverLayer|orderTrackBusiness|uniformRecommend|yhd.*) script-path=https://raw.githubusercontent.com/marvin-ke/loon/main/scripts/yhd_remove_ads.js, requires-body=true, timeout=10, tag=1号会员店去广告
+
+[MITM]
+hostname = api.m.jd.com, *.yhd.com, *.yihaodian.com
