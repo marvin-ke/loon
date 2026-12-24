@@ -6,22 +6,25 @@
 
 ## 插件列表
 
-| 插件 | 功能说明 | 一键导入 |
-| :--- | :--- | :--- |
-| [**京东商城去广告**](plugins/jd_remove_ads.plugin) | 去除开屏、首页弹窗/浮层及个人中心/订单推广，屏蔽 HTTPDNS | [Raw](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/marvin-ke/loon/main/plugins/jd_remove_ads.plugin) · [CDN](https://www.nsloon.com/openloon/import?plugin=https://cdn.jsdelivr.net/gh/marvin-ke/loon@main/plugins/jd_remove_ads.plugin) |
-| [**1号会员店去广告**](plugins/yhd_remove_ads.plugin) | 去除开屏、首页弹窗/浮层及京东系共用推广，屏蔽追踪域名 | [Raw](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/marvin-ke/loon/main/plugins/yhd_remove_ads.plugin) · [CDN](https://www.nsloon.com/openloon/import?plugin=https://cdn.jsdelivr.net/gh/marvin-ke/loon@main/plugins/yhd_remove_ads.plugin) |
-| [**京东每日签到**](plugins/jd_checkin.plugin) | 自动捕获京东 Cookie，每天 08:15 自动签到领京豆并推送通知 | [Raw](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/marvin-ke/loon/main/plugins/jd_checkin.plugin) · [CDN](https://www.nsloon.com/openloon/import?plugin=https://cdn.jsdelivr.net/gh/marvin-ke/loon@main/plugins/jd_checkin.plugin) |
+| 插件 | 功能说明 | 一键导入 | 国内直连 |
+| :--- | :--- | :--- | :--- |
+| [**京东商城去广告**](plugins/jd_remove_ads.plugin) | 去除开屏、首页弹窗/浮层及个人中心/订单推广，屏蔽 HTTPDNS | [Raw](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/marvin-ke/loon/main/plugins/jd_remove_ads.plugin) · [CDN](https://www.nsloon.com/openloon/import?plugin=https://cdn.jsdelivr.net/gh/marvin-ke/loon@main/plugins/jd_remove_ads.plugin) | [点击导入](https://www.nsloon.com/openloon/import?plugin=https://loon.833000.xyz/plugins/jd_remove_ads.plugin) |
+| [**1号会员店去广告**](plugins/yhd_remove_ads.plugin) | 去除开屏、首页弹窗/浮层及京东系共用推广，屏蔽追踪域名 | [Raw](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/marvin-ke/loon/main/plugins/yhd_remove_ads.plugin) · [CDN](https://www.nsloon.com/openloon/import?plugin=https://cdn.jsdelivr.net/gh/marvin-ke/loon@main/plugins/yhd_remove_ads.plugin) | [点击导入](https://www.nsloon.com/openloon/import?plugin=https://loon.833000.xyz/plugins/yhd_remove_ads.plugin) |
+| [**京东每日签到**](plugins/jd_checkin.plugin) | 自动捕获京东 Cookie，每天 08:15 自动签到领京豆并推送通知 | [Raw](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/marvin-ke/loon/main/plugins/jd_checkin.plugin) · [CDN](https://www.nsloon.com/openloon/import?plugin=https://cdn.jsdelivr.net/gh/marvin-ke/loon@main/plugins/jd_checkin.plugin) | [点击导入](https://www.nsloon.com/openloon/import?plugin=https://loon.833000.xyz/plugins/jd_checkin.plugin) |
 
 <details>
 <summary>📋 手动复制订阅地址（Raw / CDN）</summary>
 
 - **京东商城去广告**
+  - 直连: `https://loon.833000.xyz/plugins/jd_remove_ads.plugin`
   - Raw: `https://raw.githubusercontent.com/marvin-ke/loon/main/plugins/jd_remove_ads.plugin`
   - CDN: `https://cdn.jsdelivr.net/gh/marvin-ke/loon@main/plugins/jd_remove_ads.plugin`
 - **1号会员店去广告**
+  - 直连: `https://loon.833000.xyz/plugins/yhd_remove_ads.plugin`
   - Raw: `https://raw.githubusercontent.com/marvin-ke/loon/main/plugins/yhd_remove_ads.plugin`
   - CDN: `https://cdn.jsdelivr.net/gh/marvin-ke/loon@main/plugins/yhd_remove_ads.plugin`
 - **京东每日签到**
+  - 直连: `https://loon.833000.xyz/plugins/jd_checkin.plugin`
   - Raw: `https://raw.githubusercontent.com/marvin-ke/loon/main/plugins/jd_checkin.plugin`
   - CDN: `https://cdn.jsdelivr.net/gh/marvin-ke/loon@main/plugins/jd_checkin.plugin`
 
