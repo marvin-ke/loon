@@ -1,0 +1,21 @@
+#!name = 优酷去广告
+#!desc = 移除优酷开屏广告、阿里系广告 SDK 与部分首页推广，保留正常观影与弹幕功能
+#!author = marvin
+#!homepage = https://loon.833000.xyz
+#!icon = https://raw.githubusercontent.com/marvin-ke/loon/main/icons/youku.png
+#!date = 2026-12-24
+
+[Rule]
+# 优酷及阿里系广告域名
+DOMAIN, adashx.m.youku.com, REJECT
+DOMAIN, h-adashx.ut.youku.com, REJECT
+DOMAIN-SUFFIX, tanx.com, REJECT
+DOMAIN-SUFFIX, mmstat.com, REJECT
+DOMAIN, valf.atm.youku.com, REJECT
+
+[Rewrite]
+# 拦截优酷开屏广告接口
+^https?:\/\/(acs|ups)\.youku\.com\/.*(splash|ad\/) - reject-dict
+
+[MITM]
+hostname = acs.youku.com, ups.youku.com

@@ -1,0 +1,20 @@
+#!name = 爱奇艺去广告
+#!desc = 移除爱奇艺开屏广告、首页推荐广告及 Cupid 广告域名，保留正常看剧与弹幕功能
+#!author = marvin
+#!homepage = https://loon.833000.xyz
+#!icon = https://raw.githubusercontent.com/marvin-ke/loon/main/icons/iqiyi.png
+#!date = 2026-12-24
+
+[Rule]
+# 爱奇艺广告与推广域名
+DOMAIN-SUFFIX, cupid.iqiyi.com, REJECT
+DOMAIN, afp.iqiyi.com, REJECT
+DOMAIN, c.uaa.iqiyi.com, REJECT
+
+[Rewrite]
+# 拦截爱奇艺开屏广告接口
+^https?:\/\/iface\d*\.iqiyi\.com\/api\/getNewAdInfo - reject-dict
+^https?:\/\/t7z\.cupid\.iqiyi\.com\/mixer - reject-dict
+
+[MITM]
+hostname = iface*.iqiyi.com, t7z.cupid.iqiyi.com

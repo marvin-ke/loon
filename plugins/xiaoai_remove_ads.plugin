@@ -1,0 +1,21 @@
+#!name = 小爱音箱去广告
+#!desc = 移除小爱音箱开屏广告与小米系广告统计上报，保留正常语音控制与音箱设置功能
+#!author = marvin
+#!homepage = https://loon.833000.xyz
+#!icon = https://raw.githubusercontent.com/marvin-ke/loon/main/icons/xiaoai.png
+#!date = 2026-12-24
+
+[Rule]
+# 小米广告与统计上报域名
+DOMAIN, api.ad.xiaomi.com, REJECT
+DOMAIN, sdkconfig.ad.xiaomi.com, REJECT
+DOMAIN, mistat.xiaomi.com, REJECT
+DOMAIN, tracking.miui.com, REJECT
+DOMAIN, data.mistat.xiaomi.com, REJECT
+
+[Rewrite]
+# 拦截小爱音箱开屏与弹窗推广
+^https?:\/\/(ai|api)\.mi\.com\/.*(splash|popup|advert) - reject-dict
+
+[MITM]
+hostname = ai.mi.com, api.mi.com

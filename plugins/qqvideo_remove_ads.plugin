@@ -1,0 +1,21 @@
+#!name = 腾讯视频去广告
+#!desc = 移除腾讯视频开屏广告、部分广告 SDK 与首页推广请求，保留正常观影与弹幕功能
+#!author = marvin
+#!homepage = https://loon.833000.xyz
+#!icon = https://raw.githubusercontent.com/marvin-ke/loon/main/icons/qqvideo.png
+#!date = 2026-12-24
+
+[Rule]
+# 腾讯视频广告与广点通域名
+DOMAIN, splashqqlive.gtimg.com, REJECT
+DOMAIN, l.qq.com, REJECT
+DOMAIN, livec.l.qq.com, REJECT
+DOMAIN, mi.gdt.qq.com, REJECT
+DOMAIN, adsmind.gdtimg.com, REJECT
+
+[Rewrite]
+# 拦截腾讯视频开屏与闪屏广告接口
+^https?:\/\/(vv|v)\.video\.qq\.com\/.*(splash|ad) - reject-dict
+
+[MITM]
+hostname = vv.video.qq.com, v.video.qq.com

@@ -1,0 +1,20 @@
+#!name = 芒果TV去广告
+#!desc = 移除芒果TV开屏广告、广告联盟 SDK 与部分推广请求，保留正常观影与弹幕功能
+#!author = marvin
+#!homepage = https://loon.833000.xyz
+#!icon = https://raw.githubusercontent.com/marvin-ke/loon/main/icons/mgtv.png
+#!date = 2026-12-24
+
+[Rule]
+# 芒果TV广告与统计上报域名
+DOMAIN, da.mgtv.com, REJECT
+DOMAIN, log.v2.hunantv.com, REJECT
+DOMAIN, v2.da.mgtv.com, REJECT
+DOMAIN, x.da.mgtv.com, REJECT
+
+[Rewrite]
+# 拦截芒果TV开屏广告接口
+^https?:\/\/(mobile|mp)\.bz\.mgtv\.com\/v\d+\/ad\/ - reject-dict
+
+[MITM]
+hostname = mobile.bz.mgtv.com, mp.bz.mgtv.com
