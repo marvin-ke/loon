@@ -1,7 +1,7 @@
 #!name = 1号会员店去广告
 #!desc = 移除 1 号会员店开屏广告、首页弹窗/浮层及京东系共用推广位，屏蔽 HTTPDNS 与广告追踪域名
-#!author = marvin-ke
-#!homepage = https://github.com/marvin-ke/loon
+#!author = marvin
+#!homepage = https://loon.833000.xyz
 #!icon = https://raw.githubusercontent.com/marvin-ke/loon/main/icons/yhd.png
 #!date = 2026-12-24
 
