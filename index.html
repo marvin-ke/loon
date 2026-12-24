@@ -138,6 +138,17 @@
       margin-bottom: 18px;
     }
 
+    .search-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 0;
+    }
+
     .search-box input {
       width: 100%;
       padding: 12px 15px;
@@ -151,6 +162,27 @@
 
     .search-box input:focus {
       border-color: var(--accent);
+    }
+
+    .sort-select {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 500;
+      outline: none;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .sort-select:focus {
+      border-color: var(--accent);
+    }
+
+    @media (max-width: 560px) {
+      .search-row { flex-direction: column; align-items: stretch; }
     }
 
     .tabs {
@@ -372,12 +404,21 @@
 
   <main class="container">
     <div class="controls">
-      <div class="search-box">
-        <input id="search" type="search" placeholder="搜索插件名称、功能或关键词..." autocomplete="off" />
+      <div class="search-row">
+        <div class="search-box">
+          <input id="search" type="search" placeholder="搜索插件名称、功能或关键词..." autocomplete="off" />
+        </div>
+        <select id="sortSelect" class="sort-select" aria-label="排序方式">
+          <option value="default">排序：默认</option>
+          <option value="updated">排序：更新日期</option>
+          <option value="category">排序：软件分类</option>
+          <option value="name">排序：名称</option>
+        </select>
       </div>
       <div class="tabs" id="tabs">
         <button class="tab active" data-tag="全部" type="button">全部</button>
-        <button class="tab" data-tag="购物去广告" type="button">购物去广告</button>
+        <button class="tab" data-tag="去广告" type="button">去广告</button>
+        <button class="tab" data-tag="购物" type="button">购物</button>
         <button class="tab" data-tag="常用App" type="button">常用App</button>
         <button class="tab" data-tag="视频App" type="button">视频App</button>
         <button class="tab" data-tag="签到" type="button">签到</button>
@@ -402,7 +443,8 @@
     const PLUGINS = [
       {
         name: "京东去广告",
-        tag: "购物去广告",
+        tag: "去广告",
+        category: "购物",
         badgeClass: "badge-ad",
         icon: "./icons/jd.png",
         file: "plugins/jd_remove_ads.plugin",
@@ -411,7 +453,8 @@
       },
       {
         name: "1号会员店去广告",
-        tag: "购物去广告",
+        tag: "去广告",
+        category: "购物",
         badgeClass: "badge-ad",
         icon: "./icons/yhd.png",
         file: "plugins/yhd_remove_ads.plugin",
@@ -420,7 +463,8 @@
       },
       {
         name: "淘宝去广告",
-        tag: "购物去广告",
+        tag: "去广告",
+        category: "购物",
         badgeClass: "badge-ad",
         icon: "./icons/taobao.png",
         file: "plugins/taobao_remove_ads.plugin",
@@ -429,7 +473,8 @@
       },
       {
         name: "拼多多去广告",
-        tag: "购物去广告",
+        tag: "去广告",
+        category: "购物",
         badgeClass: "badge-ad",
         icon: "./icons/pdd.png",
         file: "plugins/pdd_remove_ads.plugin",
@@ -438,7 +483,8 @@
       },
       {
         name: "美团去广告",
-        tag: "购物去广告",
+        tag: "去广告",
+        category: "购物",
         badgeClass: "badge-ad",
         icon: "./icons/meituan.png",
         file: "plugins/meituan_remove_ads.plugin",
@@ -447,7 +493,8 @@
       },
       {
         name: "微博去广告",
-        tag: "常用App",
+        tag: "去广告",
+        category: "常用App",
         badgeClass: "badge-ad",
         icon: "./icons/weibo.png",
         file: "plugins/weibo_remove_ads.plugin",
@@ -456,7 +503,8 @@
       },
       {
         name: "哔哩哔哩去广告",
-        tag: "常用App",
+        tag: "去广告",
+        category: "视频App",
         badgeClass: "badge-ad",
         icon: "./icons/bilibili.png",
         file: "plugins/bilibili_remove_ads.plugin",
@@ -465,7 +513,8 @@
       },
       {
         name: "知乎去广告",
-        tag: "常用App",
+        tag: "去广告",
+        category: "常用App",
         badgeClass: "badge-ad",
         icon: "./icons/zhihu.png",
         file: "plugins/zhihu_remove_ads.plugin",
@@ -474,7 +523,8 @@
       },
       {
         name: "高德地图去广告",
-        tag: "常用App",
+        tag: "去广告",
+        category: "常用App",
         badgeClass: "badge-ad",
         icon: "./icons/amap.png",
         file: "plugins/amap_remove_ads.plugin",
@@ -483,7 +533,8 @@
       },
       {
         name: "小红书去广告",
-        tag: "常用App",
+        tag: "去广告",
+        category: "常用App",
         badgeClass: "badge-ad",
         icon: "./icons/xhs.png",
         file: "plugins/xhs_remove_ads.plugin",
@@ -492,7 +543,8 @@
       },
       {
         name: "QQ音乐去广告",
-        tag: "常用App",
+        tag: "去广告",
+        category: "常用App",
         badgeClass: "badge-ad",
         icon: "./icons/qqmusic.png",
         file: "plugins/qqmusic_remove_ads.plugin",
@@ -501,7 +553,8 @@
       },
       {
         name: "盯盯拍去广告",
-        tag: "常用App",
+        tag: "去广告",
+        category: "常用App",
         badgeClass: "badge-ad",
         icon: "./icons/ddpai.png",
         file: "plugins/ddpai_remove_ads.plugin",
@@ -510,7 +563,8 @@
       },
       {
         name: "小熊油耗去广告",
-        tag: "常用App",
+        tag: "去广告",
+        category: "常用App",
         badgeClass: "badge-ad",
         icon: "./icons/xiaoxiong.png",
         file: "plugins/xiaoxiong_remove_ads.plugin",
@@ -519,7 +573,8 @@
       },
       {
         name: "中国电信去广告",
-        tag: "常用App",
+        tag: "去广告",
+        category: "常用App",
         badgeClass: "badge-ad",
         icon: "./icons/chinatelecom.png",
         file: "plugins/chinatelecom_remove_ads.plugin",
@@ -528,7 +583,8 @@
       },
       {
         name: "小爱音箱去广告",
-        tag: "常用App",
+        tag: "去广告",
+        category: "常用App",
         badgeClass: "badge-ad",
         icon: "./icons/xiaoai.png",
         file: "plugins/xiaoai_remove_ads.plugin",
@@ -537,7 +593,8 @@
       },
       {
         name: "米家去广告",
-        tag: "常用App",
+        tag: "去广告",
+        category: "常用App",
         badgeClass: "badge-ad",
         icon: "./icons/mijia.png",
         file: "plugins/mijia_remove_ads.plugin",
@@ -546,7 +603,8 @@
       },
       {
         name: "快手去广告",
-        tag: "视频App",
+        tag: "去广告",
+        category: "视频App",
         badgeClass: "badge-ad",
         icon: "./icons/kuaishou.png",
         file: "plugins/kuaishou_remove_ads.plugin",
@@ -555,7 +613,8 @@
       },
       {
         name: "爱奇艺去广告",
-        tag: "视频App",
+        tag: "去广告",
+        category: "视频App",
         badgeClass: "badge-ad",
         icon: "./icons/iqiyi.png",
         file: "plugins/iqiyi_remove_ads.plugin",
@@ -564,7 +623,8 @@
       },
       {
         name: "腾讯视频去广告",
-        tag: "视频App",
+        tag: "去广告",
+        category: "视频App",
         badgeClass: "badge-ad",
         icon: "./icons/qqvideo.png",
         file: "plugins/qqvideo_remove_ads.plugin",
@@ -573,7 +633,8 @@
       },
       {
         name: "优酷去广告",
-        tag: "视频App",
+        tag: "去广告",
+        category: "视频App",
         badgeClass: "badge-ad",
         icon: "./icons/youku.png",
         file: "plugins/youku_remove_ads.plugin",
@@ -582,7 +643,8 @@
       },
       {
         name: "芒果TV去广告",
-        tag: "视频App",
+        tag: "去广告",
+        category: "视频App",
         badgeClass: "badge-ad",
         icon: "./icons/mgtv.png",
         file: "plugins/mgtv_remove_ads.plugin",
@@ -592,6 +654,7 @@
       {
         name: "京东每日签到",
         tag: "签到",
+        category: "签到",
         badgeClass: "badge-sign",
         icon: "./icons/jd.png",
         file: "plugins/jd_checkin.plugin",
@@ -603,6 +666,7 @@
     let activeTag = "全部";
     const listEl = document.getElementById("list");
     const searchEl = document.getElementById("search");
+    const sortEl = document.getElementById("sortSelect");
     const countEl = document.getElementById("countText");
     const toastEl = document.getElementById("toast");
 
@@ -615,14 +679,24 @@
     function render() {
       const q = searchEl.value.trim().toLowerCase();
       const items = PLUGINS.filter((p) => {
-        const matchTag = activeTag === "全部" || p.tag === activeTag;
+        const matchTag = activeTag === "全部" || p.tag === activeTag || p.category === activeTag;
         const matchText =
           !q ||
           p.name.toLowerCase().includes(q) ||
           p.desc.toLowerCase().includes(q) ||
-          p.tag.toLowerCase().includes(q);
+          p.tag.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q);
         return matchTag && matchText;
       });
+
+      const sortMode = sortEl.value;
+      if (sortMode === "updated") {
+        items.sort((a, b) => b.updated.localeCompare(a.updated));
+      } else if (sortMode === "category") {
+        items.sort((a, b) => a.category.localeCompare(b.category, "zh-CN") || a.name.localeCompare(b.name, "zh-CN"));
+      } else if (sortMode === "name") {
+        items.sort((a, b) => a.name.localeCompare(b.name, "zh-CN"));
+      }
 
       countEl.textContent = `共 ${items.length} 个插件`;
       if (!items.length) {
@@ -647,7 +721,7 @@
                   <span class="badge ${p.badgeClass}">${p.tag}</span>
                 </div>
                 <p class="card-desc">${p.desc}</p>
-                <div class="card-meta">更新：${p.updated}</div>
+                <div class="card-meta">${p.category} · 更新：${p.updated}</div>
               </div>
             </div>
             <div class="actions">
@@ -683,6 +757,7 @@
     };
 
     searchEl.addEventListener("input", render);
+    sortEl.addEventListener("change", render);
     render();
   </script>
 </body>
