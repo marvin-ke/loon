@@ -18,6 +18,9 @@
 | [**知乎去广告**](plugins/zhihu_remove_ads.plugin) | 移除知乎开屏广告、推荐流及回答列表推广内容 | [Raw](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/marvin-ke/loon/main/plugins/zhihu_remove_ads.plugin) · [CDN](https://www.nsloon.com/openloon/import?plugin=https://cdn.jsdelivr.net/gh/marvin-ke/loon@main/plugins/zhihu_remove_ads.plugin) | [点击导入](https://www.nsloon.com/openloon/import?plugin=https://loon.833000.xyz/plugins/zhihu_remove_ads.plugin) |
 | [**高德地图去广告**](plugins/amap_remove_ads.plugin) | 移除高德开屏广告、首页推广卡片及个人中心营销模块 | [Raw](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/marvin-ke/loon/main/plugins/amap_remove_ads.plugin) · [CDN](https://www.nsloon.com/openloon/import?plugin=https://cdn.jsdelivr.net/gh/marvin-ke/loon@main/plugins/amap_remove_ads.plugin) | [点击导入](https://www.nsloon.com/openloon/import?plugin=https://loon.833000.xyz/plugins/amap_remove_ads.plugin) |
 | [**小红书去广告**](plugins/xhs_remove_ads.plugin) | 移除小红书开屏广告、发现页及搜索赞助笔记 | [Raw](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/marvin-ke/loon/main/plugins/xhs_remove_ads.plugin) · [CDN](https://www.nsloon.com/openloon/import?plugin=https://cdn.jsdelivr.net/gh/marvin-ke/loon@main/plugins/xhs_remove_ads.plugin) | [点击导入](https://www.nsloon.com/openloon/import?plugin=https://loon.833000.xyz/plugins/xhs_remove_ads.plugin) |
+| [**QQ音乐去广告**](plugins/qqmusic_remove_ads.plugin) | 移除 QQ音乐开屏广告与腾讯系推广请求 | [Raw](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/marvin-ke/loon/main/plugins/qqmusic_remove_ads.plugin) · [CDN](https://www.nsloon.com/openloon/import?plugin=https://cdn.jsdelivr.net/gh/marvin-ke/loon@main/plugins/qqmusic_remove_ads.plugin) | [点击导入](https://www.nsloon.com/openloon/import?plugin=https://loon.833000.xyz/plugins/qqmusic_remove_ads.plugin) |
+| [**盯盯拍去广告**](plugins/ddpai_remove_ads.plugin) | 拦截盯盯拍广告联盟 SDK，放行记录仪热点网段 | [Raw](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/marvin-ke/loon/main/plugins/ddpai_remove_ads.plugin) · [CDN](https://www.nsloon.com/openloon/import?plugin=https://cdn.jsdelivr.net/gh/marvin-ke/loon@main/plugins/ddpai_remove_ads.plugin) | [点击导入](https://www.nsloon.com/openloon/import?plugin=https://loon.833000.xyz/plugins/ddpai_remove_ads.plugin) |
+| [**小熊油耗去广告**](plugins/xiaoxiong_remove_ads.plugin) | 拦截小熊油耗开屏与横幅广告联盟 SDK | [Raw](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/marvin-ke/loon/main/plugins/xiaoxiong_remove_ads.plugin) · [CDN](https://www.nsloon.com/openloon/import?plugin=https://cdn.jsdelivr.net/gh/marvin-ke/loon@main/plugins/xiaoxiong_remove_ads.plugin) | [点击导入](https://www.nsloon.com/openloon/import?plugin=https://loon.833000.xyz/plugins/xiaoxiong_remove_ads.plugin) |
 | [**京东每日签到**](plugins/jd_checkin.plugin) | 自动捕获京东 Cookie，每天 08:15 自动签到领京豆并推送通知 | [Raw](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/marvin-ke/loon/main/plugins/jd_checkin.plugin) · [CDN](https://www.nsloon.com/openloon/import?plugin=https://cdn.jsdelivr.net/gh/marvin-ke/loon@main/plugins/jd_checkin.plugin) | [点击导入](https://www.nsloon.com/openloon/import?plugin=https://loon.833000.xyz/plugins/jd_checkin.plugin) |
 
 <details>
@@ -33,6 +36,9 @@
 - **知乎去广告**：`https://loon.833000.xyz/plugins/zhihu_remove_ads.plugin`
 - **高德地图去广告**：`https://loon.833000.xyz/plugins/amap_remove_ads.plugin`
 - **小红书去广告**：`https://loon.833000.xyz/plugins/xhs_remove_ads.plugin`
+- **QQ音乐去广告**：`https://loon.833000.xyz/plugins/qqmusic_remove_ads.plugin`
+- **盯盯拍去广告**：`https://loon.833000.xyz/plugins/ddpai_remove_ads.plugin`
+- **小熊油耗去广告**：`https://loon.833000.xyz/plugins/xiaoxiong_remove_ads.plugin`
 - **京东每日签到**：`https://loon.833000.xyz/plugins/jd_checkin.plugin`
 
 </details>

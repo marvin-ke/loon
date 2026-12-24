@@ -1,0 +1,20 @@
+#!name = 盯盯拍去广告
+#!desc = 拦截盯盯拍内置广告联盟 SDK（开屏/推广），并强制放行记录仪热点网段（193.168.0.0/16）避免连接异常
+#!author = marvin
+#!homepage = https://loon.833000.xyz
+#!icon = https://raw.githubusercontent.com/marvin-ke/loon/main/icons/ddpai.png
+#!date = 2026-12-24
+
+[Rule]
+# 放行盯盯拍行车记录仪本地 Wi-Fi 热点网段，避免无法查看实时画面或下载视频
+IP-CIDR, 193.168.0.0/16, DIRECT, no-resolve
+
+# 拦截常见广告联盟 SDK（穿山甲 / 腾讯优量汇 / 百度 / 快手）
+DOMAIN-SUFFIX, pangolin-sdk-toutiao.com, REJECT
+DOMAIN-SUFFIX, pglstatp-toutiao.com, REJECT
+DOMAIN-SUFFIX, toblog.ctobsnssdk.com, REJECT
+DOMAIN, mi.gdt.qq.com, REJECT
+DOMAIN, v2.gdt.qq.com, REJECT
+DOMAIN, adsmind.gdtimg.com, REJECT
+DOMAIN, mobads.baidu.com, REJECT
+DOMAIN, open.e.kuaishou.com, REJECT

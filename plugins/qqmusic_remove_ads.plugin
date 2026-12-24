@@ -1,0 +1,27 @@
+#!name = QQ音乐去广告
+#!desc = 移除 QQ音乐开屏广告、腾讯广告 SDK 及部分推广请求，保留正常听歌与歌单同步
+#!author = marvin
+#!homepage = https://loon.833000.xyz
+#!icon = https://raw.githubusercontent.com/marvin-ke/loon/main/icons/qqmusic.png
+#!date = 2026-12-24
+
+[Rule]
+# QQ音乐及腾讯系广告/推广域名
+DOMAIN, tmead.y.qq.com, REJECT
+DOMAIN, tmeadcomm.y.qq.com, REJECT
+DOMAIN, ad.qq.com, REJECT
+DOMAIN, mi.gdt.qq.com, REJECT
+DOMAIN, adsmind.gdtimg.com, REJECT
+DOMAIN, oth.eve.mdt.qq.com, REJECT
+DOMAIN, splashqqlive.gtimg.com, REJECT
+
+[Rewrite]
+# 拦截 QQ音乐开屏与推广接口
+^https?:\/\/(u\.)?y\.qq\.com\/.*(splash|ad_list|promotion) - reject-dict
+
+[Script]
+# 清洗 QQ音乐开屏与推广字段
+http-response ^https?:\/\/(u\.)?y\.qq\.com\/.*(splash|ad) script-path=https://raw.githubusercontent.com/marvin-ke/loon/main/scripts/qqmusic_remove_ads.js, requires-body=true, timeout=10, tag=QQ音乐去广告
+
+[MITM]
+hostname = y.qq.com, u.y.qq.com
