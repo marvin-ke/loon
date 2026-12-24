@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Marvin Loon 插件中心</title>
+  <title>Loon Plugins</title>
   <link rel="icon" href="./icons/jd.png" />
   <style>
     :root {
@@ -62,7 +62,7 @@
       background: rgba(244, 246, 251, 0.85);
     }
     .topbar-inner {
-      max-width: 980px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 14px 16px;
       display: flex;
@@ -114,7 +114,7 @@
       cursor: pointer;
     }
     .container {
-      max-width: 980px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 20px 16px 0;
     }
@@ -165,8 +165,14 @@
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
+    }
+    @media (max-width: 960px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
     }
     .card {
       background: var(--surface);
@@ -298,7 +304,7 @@
       <div class="brand">
         <div class="brand-dot">L</div>
         <div>
-          <h1>Marvin Loon 插件中心</h1>
+          <h1>Loon Plugins</h1>
           <span>点击安装即可自动跳转 Loon 导入</span>
         </div>
       </div>
