@@ -1,5 +1,5 @@
-#!name = 京东商城去广告
-#!desc = 移除京东商城开屏广告、首页弹窗与浮层、部分推荐与个人中心/订单页推广，屏蔽 HTTPDNS 防绕过
+#!name = 京东去广告
+#!desc = 移除京东开屏广告、首页弹窗与浮层、部分推荐与个人中心/订单页推广，屏蔽 HTTPDNS 防绕过
 #!author = marvin
 #!homepage = https://loon.833000.xyz
 #!icon = https://raw.githubusercontent.com/marvin-ke/loon/main/icons/jd.png
@@ -21,7 +21,7 @@ DOMAIN, xlog.jd.com, REJECT
 
 [Script]
 # 清洗京东核心接口返回的开屏、弹窗、浮层、推广位字段（不直接 REJECT，避免影响正常加载）
-http-response ^https?:\/\/api\.m\.jd\.com\/(client\.action|api)\?.*functionId=(start|welcomeHome|getTabHomeInfo|personinfoBusiness|myOrderInfo|deliverLayer|orderTrackBusiness|uniformRecommend)(&|$) script-path=https://raw.githubusercontent.com/marvin-ke/loon/main/scripts/jd_remove_ads.js, requires-body=true, timeout=10, tag=京东商城去广告
+http-response ^https?:\/\/api\.m\.jd\.com\/(client\.action|api)\?.*functionId=(start|welcomeHome|getTabHomeInfo|personinfoBusiness|myOrderInfo|deliverLayer|orderTrackBusiness|uniformRecommend)(&|$) script-path=https://raw.githubusercontent.com/marvin-ke/loon/main/scripts/jd_remove_ads.js, requires-body=true, timeout=10, tag=京东去广告
 
 [MITM]
 hostname = api.m.jd.com
