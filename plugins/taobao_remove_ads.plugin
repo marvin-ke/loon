@@ -1,0 +1,23 @@
+#!name = 淘宝去广告
+#!desc = 移除淘宝开屏广告、部分广告 SDK 与推广上报域名，保留正常搜索/浏览/下单功能
+#!author = marvin
+#!homepage = https://loon.833000.xyz
+#!icon = https://raw.githubusercontent.com/marvin-ke/loon/main/icons/taobao.png
+#!date = 2026-12-24
+
+[Rule]
+# 阿里系广告与追踪统计域名
+DOMAIN-SUFFIX, tanx.com, REJECT
+DOMAIN-SUFFIX, mmstat.com, REJECT
+DOMAIN-SUFFIX, alimama.com, REJECT-NO-DROP
+DOMAIN, adashx.m.taobao.com, REJECT
+DOMAIN, h-adashx.ut.taobao.com, REJECT
+DOMAIN, amdc.m.taobao.com, REJECT-NO-DROP
+
+[Script]
+# 清洗淘宝开屏广告响应体
+http-response ^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.wireless\.home\.splash\.awesome\.get script-path=https://raw.githubusercontent.com/marvin-ke/loon/main/scripts/taobao_remove_ads.js, requires-body=true, timeout=10, tag=淘宝开屏去广告
+http-response ^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.taobao\.wireless\.home\.splash\.awesome\.get script-path=https://raw.githubusercontent.com/marvin-ke/loon/main/scripts/taobao_remove_ads.js, requires-body=true, timeout=10, tag=淘宝开屏去广告(acs)
+
+[MITM]
+hostname = guide-acs.m.taobao.com, acs.m.taobao.com

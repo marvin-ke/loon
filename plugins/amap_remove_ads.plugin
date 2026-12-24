@@ -1,0 +1,23 @@
+#!name = 高德地图去广告
+#!desc = 移除高德地图开屏广告、首页推广气泡与打车/导航页面广告模块，保留正常导航与打车功能
+#!author = marvin
+#!homepage = https://loon.833000.xyz
+#!icon = https://raw.githubusercontent.com/marvin-ke/loon/main/icons/amap.png
+#!date = 2026-12-24
+
+[Rule]
+# 高德广告与日志上报域名
+DOMAIN, optimus-ads.amap.com, REJECT
+DOMAIN, logs.amap.com, REJECT
+
+[Rewrite]
+# 高德开屏与广告配置接口直接返回空字典
+^https?:\/\/(m5|restapi)\.amap\.com\/ws\/faas\/amap-navigation\/main-page-splash - reject-dict
+^https?:\/\/oss\.amap\.com\/ws\/banner\/lists - reject-dict
+
+[Script]
+# 清洗高德地图首页推荐与个人中心广告模块
+http-response ^https?:\/\/m5\.amap\.com\/ws\/(valueadded\/alimama\/splash_screen|faas\/amap-navigation\/card-service-plan-home|shield\/dsp\/profile\/index\/nodefaasv\d+) script-path=https://raw.githubusercontent.com/marvin-ke/loon/main/scripts/amap_remove_ads.js, requires-body=true, timeout=10, tag=高德地图去广告
+
+[MITM]
+hostname = m5.amap.com, oss.amap.com, restapi.amap.com

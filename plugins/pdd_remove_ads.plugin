@@ -1,0 +1,19 @@
+#!name = 拼多多去广告
+#!desc = 移除拼多多开屏广告、首页部分弹窗与广告追踪域名，保留正常拼单/搜索/支付功能
+#!author = marvin
+#!homepage = https://loon.833000.xyz
+#!icon = https://raw.githubusercontent.com/marvin-ke/loon/main/icons/pdd.png
+#!date = 2026-12-24
+
+[Rule]
+# 拼多多广告与日志上报域名
+DOMAIN, t-dsp.pinduoduo.com, REJECT
+DOMAIN, th-a.pinduoduo.com, REJECT
+DOMAIN, mlog.pinduoduo.com, REJECT
+
+[Script]
+# 清洗拼多多启动开屏与首页弹窗配置
+http-response ^https?:\/\/api\.pinduoduo\.com\/api\/(app\/v\d+\/boot|alexa\/v\d+\/goods_hub|jinbao\/.*\/splash) script-path=https://raw.githubusercontent.com/marvin-ke/loon/main/scripts/pdd_remove_ads.js, requires-body=true, timeout=10, tag=拼多多去广告
+
+[MITM]
+hostname = api.pinduoduo.com

@@ -1,0 +1,19 @@
+#!name = 小红书去广告
+#!desc = 移除小红书开屏广告、发现页信息流赞助笔记及搜索推广，保留正常笔记浏览与互动
+#!author = marvin
+#!homepage = https://loon.833000.xyz
+#!icon = https://raw.githubusercontent.com/marvin-ke/loon/main/icons/xhs.png
+#!date = 2026-12-24
+
+[Rule]
+# 小红书广告与追踪域名
+DOMAIN, ads-img-qc.xhscdn.com, REJECT
+DOMAIN, ads-video-qc.xhscdn.com, REJECT
+DOMAIN, t-ads.xiaohongshu.com, REJECT
+
+[Script]
+# 清洗小红书开屏广告与信息流赞助笔记
+http-response ^https?:\/\/edith\.xiaohongshu\.com\/api\/sns\/v\d+\/(system_service\/splash_config|homefeed|search\/notes) script-path=https://raw.githubusercontent.com/marvin-ke/loon/main/scripts/xhs_remove_ads.js, requires-body=true, timeout=10, tag=小红书去广告
+
+[MITM]
+hostname = edith.xiaohongshu.com

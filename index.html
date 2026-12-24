@@ -377,7 +377,8 @@
       </div>
       <div class="tabs" id="tabs">
         <button class="tab active" data-tag="全部" type="button">全部</button>
-        <button class="tab" data-tag="去广告" type="button">去广告</button>
+        <button class="tab" data-tag="购物去广告" type="button">购物去广告</button>
+        <button class="tab" data-tag="常用App" type="button">常用App</button>
         <button class="tab" data-tag="签到" type="button">签到</button>
         <span class="count-text" id="countText"></span>
       </div>
@@ -400,7 +401,7 @@
     const PLUGINS = [
       {
         name: "京东去广告",
-        tag: "去广告",
+        tag: "购物去广告",
         badgeClass: "badge-ad",
         icon: "./icons/jd.png",
         file: "plugins/jd_remove_ads.plugin",
@@ -409,12 +410,84 @@
       },
       {
         name: "1号会员店去广告",
-        tag: "去广告",
+        tag: "购物去广告",
         badgeClass: "badge-ad",
         icon: "./icons/yhd.png",
         file: "plugins/yhd_remove_ads.plugin",
         updated: "2026-12-24",
         desc: "去除开屏广告、首页弹窗/浮层及京东系共用推广位，屏蔽追踪域名。"
+      },
+      {
+        name: "淘宝去广告",
+        tag: "购物去广告",
+        badgeClass: "badge-ad",
+        icon: "./icons/taobao.png",
+        file: "plugins/taobao_remove_ads.plugin",
+        updated: "2026-12-24",
+        desc: "移除淘宝开屏广告、阿里系广告 SDK 与追踪上报域名，保留正常搜索购物。"
+      },
+      {
+        name: "拼多多去广告",
+        tag: "购物去广告",
+        badgeClass: "badge-ad",
+        icon: "./icons/pdd.png",
+        file: "plugins/pdd_remove_ads.plugin",
+        updated: "2026-12-24",
+        desc: "移除拼多多开屏广告、首页弹窗及广告上报域名，保留正常拼单支付。"
+      },
+      {
+        name: "美团去广告",
+        tag: "购物去广告",
+        badgeClass: "badge-ad",
+        icon: "./icons/meituan.png",
+        file: "plugins/meituan_remove_ads.plugin",
+        updated: "2026-12-24",
+        desc: "移除美团开屏广告、首页弹窗与埋点域名，保留正常外卖/团购/打车。"
+      },
+      {
+        name: "微博去广告",
+        tag: "常用App",
+        badgeClass: "badge-ad",
+        icon: "./icons/weibo.png",
+        file: "plugins/weibo_remove_ads.plugin",
+        updated: "2026-12-24",
+        desc: "移除微博开屏广告、信息流推广微博及热搜/评论区广告。"
+      },
+      {
+        name: "哔哩哔哩去广告",
+        tag: "常用App",
+        badgeClass: "badge-ad",
+        icon: "./icons/bilibili.png",
+        file: "plugins/bilibili_remove_ads.plugin",
+        updated: "2026-12-24",
+        desc: "移除 B 站开屏广告及首页推荐流推广卡片，保留正常视频与弹幕。"
+      },
+      {
+        name: "知乎去广告",
+        tag: "常用App",
+        badgeClass: "badge-ad",
+        icon: "./icons/zhihu.png",
+        file: "plugins/zhihu_remove_ads.plugin",
+        updated: "2026-12-24",
+        desc: "移除知乎开屏广告、推荐流及回答列表推广内容。"
+      },
+      {
+        name: "高德地图去广告",
+        tag: "常用App",
+        badgeClass: "badge-ad",
+        icon: "./icons/amap.png",
+        file: "plugins/amap_remove_ads.plugin",
+        updated: "2026-12-24",
+        desc: "移除高德开屏广告、首页推广卡片及个人中心营销模块。"
+      },
+      {
+        name: "小红书去广告",
+        tag: "常用App",
+        badgeClass: "badge-ad",
+        icon: "./icons/xhs.png",
+        file: "plugins/xhs_remove_ads.plugin",
+        updated: "2026-12-24",
+        desc: "移除小红书开屏广告、发现页及搜索结果中的赞助广告笔记。"
       },
       {
         name: "京东每日签到",

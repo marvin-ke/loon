@@ -1,0 +1,23 @@
+#!name = 知乎去广告
+#!desc = 移除知乎开屏广告、首页推荐流广告与回答列表推广，保留正常阅读与互动功能
+#!author = marvin
+#!homepage = https://loon.833000.xyz
+#!icon = https://raw.githubusercontent.com/marvin-ke/loon/main/icons/zhihu.png
+#!date = 2026-12-24
+
+[Rule]
+# 知乎广告追踪域名
+DOMAIN, sugar.zhihu.com, REJECT
+DOMAIN, appcloud2.in.zhihu.com, REJECT-NO-DROP
+DOMAIN, mqtt.zhihu.com, REJECT-NO-DROP
+
+[Rewrite]
+# 知乎开屏广告接口直接返回空字典
+^https?:\/\/api\.zhihu\.com\/commercial_api\/real_time_launch_v\d+ - reject-dict
+
+[Script]
+# 清洗知乎推荐流与回答列表广告
+http-response ^https?:\/\/api\.zhihu\.com\/(topstory\/recommend|moments\/recommend|questions\/\d+\/feeds|v4\/questions\/\d+\/answers) script-path=https://raw.githubusercontent.com/marvin-ke/loon/main/scripts/zhihu_remove_ads.js, requires-body=true, timeout=10, tag=知乎去广告
+
+[MITM]
+hostname = api.zhihu.com

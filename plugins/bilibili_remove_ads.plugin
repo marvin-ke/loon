@@ -1,0 +1,18 @@
+#!name = 哔哩哔哩去广告
+#!desc = 移除哔哩哔哩开屏广告、首页推荐流推广及部分活动角标，保留正常视频与弹幕功能
+#!author = marvin
+#!homepage = https://loon.833000.xyz
+#!icon = https://raw.githubusercontent.com/marvin-ke/loon/main/icons/bilibili.png
+#!date = 2026-12-24
+
+[Rule]
+# B站广告与埋点上报域名
+DOMAIN, cm.bilibili.com, REJECT
+DOMAIN, mall.bilibili.com, DIRECT
+
+[Script]
+# 清洗哔哩哔哩开屏与首页推荐流广告
+http-response ^https?:\/\/app\.bilibili\.com\/x\/v2\/(splash\/(list|show|brand)|feed\/index) script-path=https://raw.githubusercontent.com/marvin-ke/loon/main/scripts/bilibili_remove_ads.js, requires-body=true, timeout=10, tag=哔哩哔哩去广告
+
+[MITM]
+hostname = app.bilibili.com
