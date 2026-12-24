@@ -4,34 +4,41 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Marvin Loon 插件中心</title>
+  <link rel="icon" href="./icons/jd.png" />
   <style>
     :root {
-      --bg: #0f1117;
-      --card: #181b24;
-      --card-border: #262b38;
-      --text: #eef1f7;
-      --muted: #9aa3b2;
-      --accent: #5b8cff;
-      --accent-hover: #4779f5;
-      --secondary: #232836;
-      --secondary-hover: #2d3345;
-      --badge-bg: rgba(91, 140, 255, 0.14);
-      --badge-text: #8eb2ff;
+      --bg: #0c0f17;
+      --surface: #151925;
+      --surface-2: #1c2233;
+      --border: #252c40;
+      --text: #eef2ff;
+      --muted: #8f9bb3;
+      --accent: #4f7cff;
+      --accent-hover: #3b68f0;
+      --chip: #1e2538;
+      --chip-active: #4f7cff;
+      --badge-ad-bg: rgba(244, 114, 182, 0.14);
+      --badge-ad-text: #f472b6;
+      --badge-sign-bg: rgba(52, 211, 153, 0.14);
+      --badge-sign-text: #34d399;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
     }
-    @media (prefers-color-scheme: light) {
-      :root {
-        --bg: #f5f7fb;
-        --card: #ffffff;
-        --card-border: #e5e8f0;
-        --text: #181c26;
-        --muted: #646d7e;
-        --accent: #3b6ef5;
-        --accent-hover: #2a5de3;
-        --secondary: #eef1f7;
-        --secondary-hover: #e2e6ef;
-        --badge-bg: rgba(59, 110, 245, 0.1);
-        --badge-text: #2a5de3;
-      }
+    html.light {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-2: #eef2f9;
+      --border: #e3e8f2;
+      --text: #151925;
+      --muted: #647087;
+      --accent: #3b68f0;
+      --accent-hover: #2a56db;
+      --chip: #e8edf7;
+      --chip-active: #3b68f0;
+      --badge-ad-bg: rgba(219, 39, 119, 0.1);
+      --badge-ad-text: #db2777;
+      --badge-sign-bg: rgba(5, 150, 105, 0.1);
+      --badge-sign-text: #059669;
+      --shadow: 0 6px 20px rgba(21, 25, 37, 0.06);
     }
     * { box-sizing: border-box; }
     body {
@@ -40,36 +47,89 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding: 20px 16px 48px;
+      padding-bottom: 56px;
     }
-    .container {
-      max-width: 760px;
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(12, 15, 23, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+    html.light .topbar {
+      background: rgba(244, 246, 251, 0.85);
+    }
+    .topbar-inner {
+      max-width: 980px;
       margin: 0 auto;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
-    header {
-      text-align: center;
-      margin-bottom: 24px;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
-    header h1 {
-      margin: 0 0 6px;
-      font-size: 24px;
+    .brand-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #4f7cff, #8b5cf6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
       font-weight: 700;
-      letter-spacing: -0.02em;
+      font-size: 16px;
     }
-    header p {
+    .brand h1 {
       margin: 0;
-      font-size: 14px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .brand span {
+      display: block;
+      font-size: 12px;
       color: var(--muted);
     }
-    .search-box {
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .icon-btn {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px 0;
+    }
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
       margin-bottom: 18px;
     }
     .search-box input {
       width: 100%;
-      padding: 12px 14px;
+      padding: 12px 15px;
       border-radius: 12px;
-      border: 1px solid var(--card-border);
-      background: var(--card);
+      border: 1px solid var(--border);
+      background: var(--surface);
       color: var(--text);
       font-size: 15px;
       outline: none;
@@ -77,38 +137,66 @@
     .search-box input:focus {
       border-color: var(--accent);
     }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .tab {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--chip);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab.active {
+      background: var(--chip-active);
+      border-color: var(--chip-active);
+      color: #fff;
+    }
+    .count-text {
+      margin-left: auto;
+      font-size: 12px;
+      color: var(--muted);
+    }
     .grid {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
       gap: 14px;
     }
     .card {
-      background: var(--card);
-      border: 1px solid var(--card-border);
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 16px;
       padding: 16px;
+      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
       gap: 14px;
     }
     .card-top {
       display: flex;
-      align-items: center;
-      gap: 14px;
+      align-items: flex-start;
+      gap: 13px;
     }
     .card-top img {
       width: 52px;
       height: 52px;
-      border-radius: 12px;
+      border-radius: 13px;
       object-fit: cover;
       flex-shrink: 0;
-      border: 1px solid var(--card-border);
+      border: 1px solid var(--border);
     }
-    .card-title-wrap {
+    .card-info {
       min-width: 0;
       flex: 1;
     }
-    .card-title-row {
+    .card-head {
       display: flex;
       align-items: center;
       gap: 8px;
@@ -116,68 +204,79 @@
     }
     .card-title {
       margin: 0;
-      font-size: 17px;
-      font-weight: 600;
+      font-size: 16px;
+      font-weight: 700;
     }
     .badge {
       font-size: 11px;
       font-weight: 600;
       padding: 2px 8px;
       border-radius: 999px;
-      background: var(--badge-bg);
-      color: var(--badge-text);
     }
+    .badge-ad { background: var(--badge-ad-bg); color: var(--badge-ad-text); }
+    .badge-sign { background: var(--badge-sign-bg); color: var(--badge-sign-text); }
     .card-desc {
-      margin: 4px 0 0;
+      margin: 5px 0 0;
       font-size: 13px;
+      color: var(--muted);
+    }
+    .card-meta {
+      margin-top: 6px;
+      font-size: 11px;
       color: var(--muted);
     }
     .actions {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
     }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 9px 14px;
+      padding: 8px 12px;
       border-radius: 10px;
       font-size: 13px;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
       border: none;
-      transition: background 0.15s ease;
     }
     .btn-primary {
       background: var(--accent);
       color: #fff;
       flex: 1;
-      min-width: 130px;
+      min-width: 110px;
     }
     .btn-primary:hover { background: var(--accent-hover); }
     .btn-secondary {
-      background: var(--secondary);
+      background: var(--surface-2);
       color: var(--text);
     }
-    .btn-secondary:hover { background: var(--secondary-hover); }
-    .tip {
+    .notice {
       margin-top: 22px;
       padding: 14px 16px;
       border-radius: 14px;
-      background: var(--card);
-      border: 1px solid var(--card-border);
+      background: var(--surface);
+      border: 1px solid var(--border);
       font-size: 13px;
       color: var(--muted);
     }
-    .tip a { color: var(--accent); text-decoration: none; }
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+    }
     .toast {
       position: fixed;
       left: 50%;
       bottom: 28px;
       transform: translateX(-50%) translateY(16px);
-      background: rgba(24, 27, 36, 0.94);
+      background: rgba(21, 25, 37, 0.94);
       color: #fff;
       padding: 9px 16px;
       border-radius: 999px;
@@ -185,6 +284,7 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 30;
     }
     .toast.show {
       opacity: 1;
@@ -193,27 +293,46 @@
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>Loon 插件中心</h1>
-      <p>点击「一键安装」即可自动跳转 Loon 导入插件</p>
-    </header>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-dot">L</div>
+        <div>
+          <h1>Marvin Loon 插件中心</h1>
+          <span>点击安装即可自动跳转 Loon 导入</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="themeBtn" class="icon-btn" type="button">浅色/深色</button>
+        <a class="icon-btn" href="https://github.com/marvin-ke/loon" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
 
-    <div class="search-box">
-      <input id="search" type="search" placeholder="搜索插件名称或关键词..." autocomplete="off" />
+  <main class="container">
+    <div class="controls">
+      <div class="search-box">
+        <input id="search" type="search" placeholder="搜索插件名称、功能或关键词..." autocomplete="off" />
+      </div>
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-tag="全部" type="button">全部</button>
+        <button class="tab" data-tag="去广告" type="button">去广告</button>
+        <button class="tab" data-tag="签到" type="button">签到</button>
+        <span class="count-text" id="countText"></span>
+      </div>
     </div>
 
     <div id="list" class="grid"></div>
 
-    <div class="tip">
-      使用前请在 Loon 中开启 <strong>MITM</strong> 并信任证书。项目源码托管于
-      <a href="https://github.com/marvin-ke/loon" target="_blank" rel="noopener">GitHub (marvin-ke/loon)</a>。
+    <div class="notice">
+      使用提示：安装后请在 Loon 中开启 <strong>MITM</strong> 并信任证书（否则无法清洗响应体内的广告字段与自动捕获签到 Cookie）。
     </div>
-  </div>
+  </main>
 
-  <div id="toast" class="toast">已复制订阅链接</div>
+  <div id="toast" class="toast">已复制插件链接</div>
 
   <script>
+    const DIRECT_BASE = "https://loon.833000.xyz/";
     const RAW_BASE = "https://raw.githubusercontent.com/marvin-ke/loon/main/";
     const CDN_BASE = "https://cdn.jsdelivr.net/gh/marvin-ke/loon@main/";
 
@@ -221,28 +340,36 @@
       {
         name: "京东商城去广告",
         tag: "去广告",
+        badgeClass: "badge-ad",
         icon: "./icons/jd.png",
         file: "plugins/jd_remove_ads.plugin",
-        desc: "去除开屏广告、首页弹窗/浮层、部分推荐与个人中心/订单页推广，屏蔽 HTTPDNS。"
+        updated: "2026-12-24",
+        desc: "去除开屏广告、首页弹窗/浮层、推荐与个人中心/订单页推广，屏蔽 HTTPDNS。"
       },
       {
         name: "1号会员店去广告",
         tag: "去广告",
+        badgeClass: "badge-ad",
         icon: "./icons/yhd.png",
         file: "plugins/yhd_remove_ads.plugin",
-        desc: "去除开屏广告、首页弹窗/浮层及京东系共用推广位，屏蔽 HTTPDNS 与广告追踪域名。"
+        updated: "2026-12-24",
+        desc: "去除开屏广告、首页弹窗/浮层及京东系共用推广位，屏蔽追踪域名。"
       },
       {
         name: "京东每日签到",
         tag: "签到",
+        badgeClass: "badge-sign",
         icon: "./icons/jd.png",
         file: "plugins/jd_checkin.plugin",
+        updated: "2026-12-24",
         desc: "打开京东「领京豆」或「我的」自动捕获 Cookie，每天 08:15 自动签到领京豆并通知。"
       }
     ];
 
+    let activeTag = "全部";
     const listEl = document.getElementById("list");
     const searchEl = document.getElementById("search");
+    const countEl = document.getElementById("countText");
     const toastEl = document.getElementById("toast");
 
     function showToast(msg) {
@@ -251,48 +378,77 @@
       setTimeout(() => toastEl.classList.remove("show"), 1800);
     }
 
-    function render(keyword = "") {
-      const q = keyword.trim().toLowerCase();
-      const items = PLUGINS.filter(
-        (p) => !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.tag.toLowerCase().includes(q)
-      );
+    function render() {
+      const q = searchEl.value.trim().toLowerCase();
+      const items = PLUGINS.filter((p) => {
+        const matchTag = activeTag === "全部" || p.tag === activeTag;
+        const matchText =
+          !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.desc.toLowerCase().includes(q) ||
+          p.tag.toLowerCase().includes(q);
+        return matchTag && matchText;
+      });
+
+      countEl.textContent = `共 ${items.length} 个插件`;
+      if (!items.length) {
+        listEl.innerHTML = `<div class="empty">没有匹配的插件，试试清空搜索词或切换分类。</div>`;
+        return;
+      }
+
       listEl.innerHTML = items.map((p) => {
+        const directUrl = DIRECT_BASE + p.file;
         const rawUrl = RAW_BASE + p.file;
         const cdnUrl = CDN_BASE + p.file;
+        const importDirect = "https://www.nsloon.com/openloon/import?plugin=" + encodeURIComponent(directUrl);
         const importRaw = "https://www.nsloon.com/openloon/import?plugin=" + encodeURIComponent(rawUrl);
         const importCdn = "https://www.nsloon.com/openloon/import?plugin=" + encodeURIComponent(cdnUrl);
         return `
-          <div class="card">
+          <article class="card">
             <div class="card-top">
               <img src="${p.icon}" alt="${p.name}" loading="lazy" />
-              <div class="card-title-wrap">
-                <div class="card-title-row">
+              <div class="card-info">
+                <div class="card-head">
                   <h2 class="card-title">${p.name}</h2>
-                  <span class="badge">${p.tag}</span>
+                  <span class="badge ${p.badgeClass}">${p.tag}</span>
                 </div>
                 <p class="card-desc">${p.desc}</p>
+                <div class="card-meta">更新：${p.updated}</div>
               </div>
             </div>
             <div class="actions">
-              <a class="btn btn-primary" href="${importRaw}">一键安装（Raw）</a>
-              <a class="btn btn-secondary" href="${importCdn}">CDN 安装</a>
-              <button class="btn btn-secondary" onclick="copyUrl('${rawUrl}')">复制链接</button>
+              <a class="btn btn-primary" href="${importDirect}">直连安装</a>
+              <a class="btn btn-secondary" href="${importRaw}">Raw</a>
+              <a class="btn btn-secondary" href="${importCdn}">CDN</a>
+              <button class="btn btn-secondary" type="button" onclick="copyUrl('${directUrl}')">复制</button>
             </div>
-          </div>
+          </article>
         `;
       }).join("");
     }
 
+    document.getElementById("tabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab");
+      if (!btn) return;
+      activeTag = btn.dataset.tag;
+      document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t === btn));
+      render();
+    });
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      document.documentElement.classList.toggle("light");
+    });
+
     window.copyUrl = async (url) => {
       try {
         await navigator.clipboard.writeText(url);
-        showToast("已复制插件链接");
+        showToast("已复制直连订阅地址");
       } catch {
         showToast("请长按按钮或手动复制");
       }
     };
 
-    searchEl.addEventListener("input", (e) => render(e.target.value));
+    searchEl.addEventListener("input", render);
     render();
   </script>
 </body>
