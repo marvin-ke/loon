@@ -2,7 +2,7 @@
 
 个人自用 Loon 去广告与增强插件仓库。
 
-> 🌐 **插件中心网页（手机端推荐）：[https://marvin-ke.github.io/loon/](https://marvin-ke.github.io/loon/)**
+> 🌐 **插件中心网页（手机端推荐）：[https://loon.833000.xyz](https://loon.833000.xyz)**（国内直连） · [GitHub Pages 备用](https://marvin-ke.github.io/loon/)
 
 ## 插件列表
 
@@ -29,6 +29,6 @@
 
 ## 使用说明
 
-1. 在 iPhone/iPad 上直接打开 **[插件中心](https://marvin-ke.github.io/loon/)** 或点击上方表格中的 **Raw / CDN**，即可自动跳转 Loon 安装。
+1. 在 iPhone/iPad 上直接打开 **[插件中心](https://loon.833000.xyz)** 或点击上方表格中的 **Raw / CDN**，即可自动跳转 Loon 安装。
 2. 确保已在 Loon 中开启 **MITM** 并安装信任 Loon 证书（否则无法清洗响应体内的广告字段与自动捕获签到 Cookie）。
 3. 如遇到漏网广告或需要新增插件，可结合 Loon 抓包反馈对应请求与响应结构。
