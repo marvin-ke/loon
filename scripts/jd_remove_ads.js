@@ -13,13 +13,20 @@ try {
   const obj = JSON.parse(body);
 
   if (url.includes("functionId=start")) {
-    // 开屏广告：清空图片与倒计时，保留基础结构
+    // 开屏广告：清空图片、广告列表与展示次数/倒计时
     if (Array.isArray(obj.images)) obj.images = [];
+    if (obj.showTimes !== undefined) obj.showTimes = 0;
     if (obj.showTimesDaily !== undefined) obj.showTimesDaily = 0;
+    if (obj.maxShowTimes !== undefined) obj.maxShowTimes = 0;
     if (obj.countdown !== undefined) obj.countdown = 0;
+    if (obj.startAd) delete obj.startAd;
+    if (obj.splash) delete obj.splash;
     if (obj.data) {
       if (Array.isArray(obj.data.images)) obj.data.images = [];
       if (Array.isArray(obj.data.ads)) obj.data.ads = [];
+      if (obj.data.showTimes !== undefined) obj.data.showTimes = 0;
+      if (obj.data.showTimesDaily !== undefined) obj.data.showTimesDaily = 0;
+      if (obj.data.countdown !== undefined) obj.data.countdown = 0;
       if (obj.data.launchAd) delete obj.data.launchAd;
     }
   } else if (url.includes("functionId=welcomeHome")) {

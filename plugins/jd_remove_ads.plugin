@@ -21,7 +21,7 @@ DOMAIN, xlog.jd.com, REJECT
 
 [Script]
 # 清洗京东核心接口返回的开屏、弹窗、浮层、推广位字段（不直接 REJECT，避免影响正常加载）
-http-response ^https?:\/\/api\.m\.jd\.com\/(client\.action\?)?(functionId=)?(start|welcomeHome|getTabHomeInfo|personinfoBusiness|myOrderInfo|deliverLayer|orderTrackBusiness|uniformRecommend) script-path=https://raw.githubusercontent.com/marvin-ke/loon/main/scripts/jd_remove_ads.js, requires-body=true, timeout=10, tag=京东商城去广告
+http-response ^https?:\/\/api\.m\.jd\.com\/(client\.action|api)\?.*functionId=(start|welcomeHome|getTabHomeInfo|personinfoBusiness|myOrderInfo|deliverLayer|orderTrackBusiness|uniformRecommend)(&|$) script-path=https://raw.githubusercontent.com/marvin-ke/loon/main/scripts/jd_remove_ads.js, requires-body=true, timeout=10, tag=京东商城去广告
 
 [MITM]
 hostname = api.m.jd.com
