@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Loon Plugins</title>
-  <link rel="icon" href="./icons/jd.png" />
+  <link rel="icon" type="image/png" href="./icons/loon.png" />
+  <link rel="apple-touch-icon" href="./icons/loon.png" />
   <style>
     :root {
       --bg: #0c0f17;
@@ -23,6 +25,7 @@
       --badge-sign-text: #34d399;
       --shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
     }
+
     html.light {
       --bg: #f4f6fb;
       --surface: #ffffff;
@@ -40,7 +43,11 @@
       --badge-sign-text: #059669;
       --shadow: 0 6px 20px rgba(21, 25, 37, 0.06);
     }
-    * { box-sizing: border-box; }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
@@ -49,6 +56,7 @@
       line-height: 1.5;
       padding-bottom: 56px;
     }
+
     .topbar {
       position: sticky;
       top: 0;
@@ -58,9 +66,11 @@
       background: rgba(12, 15, 23, 0.82);
       border-bottom: 1px solid var(--border);
     }
+
     html.light .topbar {
       background: rgba(244, 246, 251, 0.85);
     }
+
     .topbar-inner {
       max-width: 1140px;
       margin: 0 auto;
@@ -70,38 +80,39 @@
       justify-content: space-between;
       gap: 12px;
     }
+
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
     }
-    .brand-dot {
+
+    .brand-logo {
       width: 34px;
       height: 34px;
       border-radius: 10px;
-      background: linear-gradient(135deg, #4f7cff, #8b5cf6);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      font-weight: 700;
-      font-size: 16px;
+      object-fit: cover;
+      border: 1px solid var(--border);
     }
+
     .brand h1 {
       margin: 0;
       font-size: 17px;
       font-weight: 700;
     }
+
     .brand span {
       display: block;
       font-size: 12px;
       color: var(--muted);
     }
+
     .top-actions {
       display: flex;
       align-items: center;
       gap: 8px;
     }
+
     .icon-btn {
       padding: 7px 12px;
       border-radius: 10px;
@@ -113,17 +124,20 @@
       text-decoration: none;
       cursor: pointer;
     }
+
     .container {
       max-width: 1140px;
       margin: 0 auto;
       padding: 20px 16px 0;
     }
+
     .controls {
       display: flex;
       flex-direction: column;
       gap: 12px;
       margin-bottom: 18px;
     }
+
     .search-box input {
       width: 100%;
       padding: 12px 15px;
@@ -134,15 +148,18 @@
       font-size: 15px;
       outline: none;
     }
+
     .search-box input:focus {
       border-color: var(--accent);
     }
+
     .tabs {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
       align-items: center;
     }
+
     .tab {
       padding: 6px 14px;
       border-radius: 999px;
@@ -153,27 +170,37 @@
       font-weight: 600;
       cursor: pointer;
     }
+
     .tab.active {
       background: var(--chip-active);
       border-color: var(--chip-active);
       color: #fff;
     }
+
     .count-text {
       margin-left: auto;
       font-size: 12px;
       color: var(--muted);
     }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
     }
+
     @media (max-width: 960px) {
-      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
+
     @media (max-width: 640px) {
-      .grid { grid-template-columns: 1fr; }
+      .grid {
+        grid-template-columns: 1fr;
+      }
     }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -185,11 +212,13 @@
       justify-content: space-between;
       gap: 14px;
     }
+
     .card-top {
       display: flex;
       align-items: flex-start;
       gap: 13px;
     }
+
     .card-top img {
       width: 52px;
       height: 52px;
@@ -198,44 +227,60 @@
       flex-shrink: 0;
       border: 1px solid var(--border);
     }
+
     .card-info {
       min-width: 0;
       flex: 1;
     }
+
     .card-head {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
+
     .card-title {
       margin: 0;
       font-size: 16px;
       font-weight: 700;
     }
+
     .badge {
       font-size: 11px;
       font-weight: 600;
       padding: 2px 8px;
       border-radius: 999px;
     }
-    .badge-ad { background: var(--badge-ad-bg); color: var(--badge-ad-text); }
-    .badge-sign { background: var(--badge-sign-bg); color: var(--badge-sign-text); }
+
+    .badge-ad {
+      background: var(--badge-ad-bg);
+      color: var(--badge-ad-text);
+    }
+
+    .badge-sign {
+      background: var(--badge-sign-bg);
+      color: var(--badge-sign-text);
+    }
+
     .card-desc {
       margin: 5px 0 0;
       font-size: 13px;
       color: var(--muted);
     }
+
     .card-meta {
       margin-top: 6px;
       font-size: 11px;
       color: var(--muted);
     }
+
     .actions {
       display: flex;
       gap: 7px;
       flex-wrap: wrap;
     }
+
     .btn {
       display: inline-flex;
       align-items: center;
@@ -248,17 +293,23 @@
       cursor: pointer;
       border: none;
     }
+
     .btn-primary {
       background: var(--accent);
       color: #fff;
       flex: 1;
       min-width: 110px;
     }
-    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
     .btn-secondary {
       background: var(--surface-2);
       color: var(--text);
     }
+
     .notice {
       margin-top: 22px;
       padding: 14px 16px;
@@ -268,6 +319,7 @@
       font-size: 13px;
       color: var(--muted);
     }
+
     .empty {
       grid-column: 1 / -1;
       text-align: center;
@@ -277,6 +329,7 @@
       border: 1px dashed var(--border);
       border-radius: 16px;
     }
+
     .toast {
       position: fixed;
       left: 50%;
@@ -292,17 +345,19 @@
       transition: opacity 0.2s ease, transform 0.2s ease;
       z-index: 30;
     }
+
     .toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
+
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <div class="brand-dot">L</div>
+        <img class="brand-logo" src="./icons/loon.png" alt="Loon" />
         <div>
           <h1>Loon Plugins</h1>
           <span>点击安装即可自动跳转 Loon 导入</span>
@@ -458,4 +513,5 @@
     render();
   </script>
 </body>
+
 </html>
