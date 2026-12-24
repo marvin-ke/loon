@@ -1,0 +1,27 @@
+#!name = 京东商城去广告
+#!desc = 移除京东商城开屏广告、首页弹窗与浮层、部分推荐与个人中心/订单页推广，屏蔽 HTTPDNS 防绕过
+#!author = marvin-ke
+#!homepage = https://github.com/marvin-ke/loon
+#!icon = https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/JD.png
+#!date = 2026-12-24
+
+[Rule]
+# 屏蔽京东 HTTPDNS，防止绕过域名/脚本规则
+DOMAIN, dns.jd.com, REJECT
+# 京东广告与推广追踪域名
+DOMAIN-SUFFIX, jzt.jd.com, REJECT
+DOMAIN, bdsp.x.jd.com, REJECT
+DOMAIN, dsp-x.jd.com, REJECT
+DOMAIN, im-x.jd.com, REJECT
+DOMAIN, xlog.jd.com, REJECT
+
+[Rewrite]
+# HTTPDNS 接口直接返回空 JSON
+^https?:\/\/dns\.jd\.com\/v\d+\/b - reject-dict
+
+[Script]
+# 清洗京东核心接口返回的开屏、弹窗、浮层、推广位字段（不直接 REJECT，避免影响正常加载）
+http-response ^https?:\/\/api\.m\.jd\.com\/(client\.action\?)?(functionId=)?(start|welcomeHome|getTabHomeInfo|personinfoBusiness|myOrderInfo|deliverLayer|orderTrackBusiness|uniformRecommend) script-path=https://raw.githubusercontent.com/marvin-ke/loon/main/scripts/jd_remove_ads.js, requires-body=true, timeout=10, tag=京东商城去广告
+
+[MITM]
+hostname = api.m.jd.com
