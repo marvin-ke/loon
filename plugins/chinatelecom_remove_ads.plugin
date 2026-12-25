@@ -6,6 +6,9 @@
 #!date = 2026-12-25
 
 [Rule]
+# 电信开屏/推广视频与大图 CDN（抓包实测 1302045025.vod2.myqcloud.com，免 MITM 拦截）
+DOMAIN, 1302045025.vod2.myqcloud.com, REJECT
+
 # 电信行为统计与 mPaaS 日志埋点上报（不影响正常业务与登录）
 DOMAIN, bigdata-behaviordata.189.cn, REJECT
 DOMAIN, res-behaviordata-app.189.cn, REJECT
