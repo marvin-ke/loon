@@ -1,21 +1,19 @@
 #!name = 中国电信去广告
-#!desc = 移除中国电信 App 开屏广告、部分广告 SDK 与推广弹窗，保留正常查话费/充流量/办业务功能
+#!desc = 拦截中国电信行为埋点与第三方广告联盟 SDK，不开启 MITM 以避免影响登录与正常业务
 #!author = marvin
 #!homepage = https://loon.833000.xyz
 #!icon = https://raw.githubusercontent.com/marvin-ke/loon/main/icons/chinatelecom.png
-#!date = 2026-12-24
+#!date = 2026-12-25
 
 [Rule]
-# 电信广告与常见第三方广告联盟 SDK
+# 电信行为统计与 mPaaS 日志埋点上报（不影响正常业务与登录）
+DOMAIN, bigdata-behaviordata.189.cn, REJECT
+DOMAIN, res-behaviordata-app.189.cn, REJECT
+DOMAIN, mdap.mpaas.cn-hangzhou.aliyuncs.com, REJECT
+
+# 常见第三方广告联盟 SDK
 DOMAIN-SUFFIX, pangolin-sdk-toutiao.com, REJECT
 DOMAIN-SUFFIX, pglstatp-toutiao.com, REJECT
 DOMAIN, mi.gdt.qq.com, REJECT
 DOMAIN, adsmind.gdtimg.com, REJECT
 DOMAIN, mobads.baidu.com, REJECT
-
-[Rewrite]
-# 拦截中国电信开屏广告接口
-^https?:\/\/(wapzt|m)\.189\.cn\/.*(splash|startup|adInfo) - reject-dict
-
-[MITM]
-hostname = wapzt.189.cn, m.189.cn
