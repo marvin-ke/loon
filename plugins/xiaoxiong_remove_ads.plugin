@@ -24,3 +24,10 @@ DOMAIN, open.e.kuaishou.com, REJECT
 DOMAIN, webcast-open.douyin.com, REJECT
 DOMAIN, apmplus.volces.com, REJECT
 DOMAIN, mssdk.volces.com, REJECT
+
+[Script]
+# 清空小熊油耗首页中间横幅轮播与推广入口（保留正常油耗记录与云端同步）
+http-response ^https?:\/\/www\.xiaoxiongyouhao\.com\/api\/zytg\.php(\?|$) script-path=https://raw.githubusercontent.com/marvin-ke/loon/main/scripts/xiaoxiong_remove_ads.js, requires-body=true, timeout=10, tag=小熊油耗去广告
+
+[MITM]
+hostname = www.xiaoxiongyouhao.com
