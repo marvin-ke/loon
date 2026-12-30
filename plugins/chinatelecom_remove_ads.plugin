@@ -9,8 +9,13 @@
 # 电信开屏/推广视频与大图 CDN（抓包实测 1302045025.vod2.myqcloud.com，免 MITM 拦截）
 DOMAIN, 1302045025.vod2.myqcloud.com, REJECT
 
-# 电信开屏广告、首页弹窗与行为上报（抓包实测，免 MITM 拦截）
+# 电信开屏广告、首页弹窗与行为上报（多机房容灾域名，抓包实测，免 MITM 拦截）
+DOMAIN, appgoad.189.cn, REJECT
 DOMAIN, appgoadhd.189.cn, REJECT
+DOMAIN, appgoadsz.189.cn, REJECT
+DOMAIN, appgoadbj.189.cn, REJECT
+DOMAIN, appgoadgz.189.cn, REJECT
+DOMAIN, appgoadsh.189.cn, REJECT
 DOMAIN, reportappgo.189.cn, REJECT
 
 # 电信行为统计与 mPaaS 日志埋点上报（不影响正常业务与登录）
