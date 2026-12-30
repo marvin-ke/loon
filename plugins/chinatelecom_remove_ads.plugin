@@ -3,11 +3,15 @@
 #!author = marvin
 #!homepage = https://loon.833000.xyz
 #!icon = https://raw.githubusercontent.com/marvin-ke/loon/main/icons/chinatelecom.png
-#!date = 2026-12-25
+#!date = 2026-12-30
 
 [Rule]
 # 电信开屏/推广视频与大图 CDN（抓包实测 1302045025.vod2.myqcloud.com，免 MITM 拦截）
 DOMAIN, 1302045025.vod2.myqcloud.com, REJECT
+
+# 电信开屏广告、首页弹窗与行为上报（抓包实测，免 MITM 拦截）
+DOMAIN, appgoadhd.189.cn, REJECT
+DOMAIN, reportappgo.189.cn, REJECT
 
 # 电信行为统计与 mPaaS 日志埋点上报（不影响正常业务与登录）
 DOMAIN, bigdata-behaviordata.189.cn, REJECT
