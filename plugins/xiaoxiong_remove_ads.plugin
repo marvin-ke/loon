@@ -3,17 +3,24 @@
 #!author = marvin
 #!homepage = https://loon.833000.xyz
 #!icon = https://raw.githubusercontent.com/marvin-ke/loon/main/icons/xiaoxiong.png
-#!date = 2026-12-24
+#!date = 2026-12-30
 
 [Rule]
-# 拦截常见第三方广告联盟 SDK（穿山甲 / 优量汇 / 百度 / TopOn / TradPlus）
+# 拦截常见第三方广告联盟 SDK（穿山甲 / 优量汇含 QUIC 回退 / 百度 / TopOn / TradPlus / 抖音开放广告）
+DOMAIN-KEYWORD, pangolin, REJECT
 DOMAIN-SUFFIX, pangolin-sdk-toutiao.com, REJECT
 DOMAIN-SUFFIX, pglstatp-toutiao.com, REJECT
 DOMAIN-SUFFIX, toblog.ctobsnssdk.com, REJECT
-DOMAIN, mi.gdt.qq.com, REJECT
-DOMAIN, v2.gdt.qq.com, REJECT
+DOMAIN-SUFFIX, gdt.qq.com, REJECT
+DOMAIN, sdk.e.qq.com, REJECT
+DOMAIN, sdkquic.e.qq.com, REJECT
+DOMAIN, pgdt.ugdtimg.com, REJECT
+DOMAIN, qzs.gdtimg.com, REJECT
 DOMAIN, adsmind.gdtimg.com, REJECT
 DOMAIN, mobads.baidu.com, REJECT
 DOMAIN, api.anythinktech.com, REJECT
 DOMAIN, adx.tradplusad.com, REJECT
 DOMAIN, open.e.kuaishou.com, REJECT
+DOMAIN, webcast-open.douyin.com, REJECT
+DOMAIN, apmplus.volces.com, REJECT
+DOMAIN, mssdk.volces.com, REJECT
