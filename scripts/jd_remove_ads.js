@@ -12,10 +12,8 @@ if (!body) {
 }
 
 function hasFunctionId(name) {
-  return (
-    url.includes(`functionId=${name}`) ||
-    reqBody.includes(`functionId=${name}`)
-  );
+  const re = new RegExp(`(?:^|[?&])functionId=${name}(?:&|$)`);
+  return re.test(url) || re.test(reqBody);
 }
 
 const isTarget =
